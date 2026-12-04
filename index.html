@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رحلة مختص بيانات الأعمال</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,12 +14,12 @@
    COLOUR official MODHS identity only: dark green #0b4644, green #05a854, grey #b2bec4, white, with tints of these
    TYPE IBM Plex Sans Arabic for Arabic, Inter Tight + Inter for English
    LAYOUT route band full width under the title; station signs in one column; phone: route scrolls sideways, signs stack */
-:root{color-scheme:light dark;--dg:#0b4644;--g:#05a854;--gr:#b2bec4;
+:root{color-scheme:light;--dg:#0b4644;--g:#05a854;--gr:#b2bec4;
 --bg:light-dark(#ffffff,#071f1e);--ink:light-dark(#0f2422,#e6efed);--mut:light-dark(#4f625f,#a9bab7);
 --card:light-dark(#ffffff,#0c2a28);--soft:light-dark(color-mix(in srgb,#b2bec4 18%,#fff),#10302e);
 --gsoft:light-dark(color-mix(in srgb,#05a854 10%,#fff),#0f3a30);--line:light-dark(color-mix(in srgb,#b2bec4 70%,#fff),#24504c);
 --acc:light-dark(#0b4644,#05a854);--accink:light-dark(#05874a,#3fd486)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
@@ -188,6 +189,14 @@ h1 .ar{color:light-dark(#0b4644,#fff)}h1 .en{color:light-dark(#004c97,#9fc3ea);o
 .btn.vid svg{color:var(--u,var(--g))}
 .filters button[aria-pressed=true]{background:#004c97;border-color:#004c97}
 #lb .seg button[aria-pressed=true]{background:#004c97}
+/* always light: white cards with coloured borders */
+.card{background:#fff;border:2px solid color-mix(in srgb,var(--u,var(--g)) 55%,#fff)}
+.card .hd{background:color-mix(in srgb,var(--u,var(--g)) 7%,#fff)}
+.card.cur .hd{background:color-mix(in srgb,var(--u,var(--g)) 12%,#fff)}
+.card.done .hd{background:color-mix(in srgb,var(--u,var(--g)) 5%,#fff)}
+.card.cur{border:3px solid var(--u,var(--g))}
+.obj{background:color-mix(in srgb,var(--u,var(--g)) 8%,#fff)}
+
 
 .card.lock .ico{filter:saturate(.7)}
 </style>
