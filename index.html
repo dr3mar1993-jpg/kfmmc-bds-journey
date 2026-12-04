@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة مختص بيانات الأعمال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter+Tight:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, formal: a route the new specialist rides from start to certification
+   IDEA a transit line map: each stage is a station with its own sign, the DMO certification is the terminus
+   PICTURE the route band across the top; below, each station is a station sign with its icon, status and actions
+   COLOUR official MODHS identity only: dark green #0b4644, green #05a854, grey #b2bec4, white, with tints of these
+   TYPE IBM Plex Sans Arabic for Arabic, Inter Tight + Inter for English
+   LAYOUT route band full width under the title; station signs in one column; phone: route scrolls sideways, signs stack */
+:root{color-scheme:light dark;--dg:#0b4644;--g:#05a854;--gr:#b2bec4;
+--bg:light-dark(#ffffff,#071f1e);--ink:light-dark(#0f2422,#e6efed);--mut:light-dark(#4f625f,#a9bab7);
+--card:light-dark(#ffffff,#0c2a28);--soft:light-dark(color-mix(in srgb,#b2bec4 18%,#fff),#10302e);
+--gsoft:light-dark(color-mix(in srgb,#05a854 10%,#fff),#0f3a30);--line:light-dark(color-mix(in srgb,#b2bec4 70%,#fff),#24504c);
+--acc:light-dark(#0b4644,#05a854);--accink:light-dark(#05874a,#3fd486)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+.blk{display:block}
+.en{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;direction:ltr;text-align:left}
+body[data-lang=ar] .en{display:none}
+body[data-lang=en] .ar{display:none}
+body[data-lang=both] .en.sub{color:var(--mut);font-size:.92em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+header.band{background:var(--dg);color:#fff;padding-top:0;padding-bottom:28px}
+.hero{margin:0 calc(-1*max(5vw,16px)) 22px;position:relative}
+.hero img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:center}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--g)}
+h1 .ar{color:#fff}h1 .en{color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+h1{margin:0;font-size:clamp(30px,4.6vw,46px);line-height:1.1;font-weight:700;text-wrap:balance}
+h1 .en{font-family:"Inter Tight",sans-serif;font-size:.62em;font-weight:700;opacity:.8;margin-top:6px}
+.lead{max-width:760px;margin:12px 0 0;opacity:.92}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;color:#fff;font:500 15px/1 inherit;padding:12px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.lang button[aria-pressed=true]{background:var(--g);color:#fff}
+.prog{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-weight:700}
+.prog b{font-family:"Inter Tight",sans-serif;font-size:clamp(34px,5vw,52px);line-height:1;color:var(--g)}
+.route{overflow-x:auto;margin-top:18px;padding-bottom:6px;scrollbar-width:thin}
+.line{position:relative;display:grid;grid-template-columns:repeat(12,minmax(84px,1fr));min-width:1000px;padding-top:6px}
+.line::before{content:"";position:absolute;top:27px;inset-inline:42px;height:8px;border-radius:8px;background:rgba(178,190,196,.35)}
+.line .fill{position:absolute;top:27px;inset-inline-start:42px;height:8px;border-radius:8px;background:var(--g);transition:width .5s ease}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#fff;text-decoration:none;font-size:13px;line-height:1.3;padding:0 4px}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--dg);border:4px solid var(--gr);font:700 16px/1 "Inter Tight",sans-serif;z-index:1;transition:transform .2s}
+.st:hover .dot{transform:scale(1.08)}
+.st.done .dot{background:var(--g);border-color:var(--g);color:#fff}
+.st.cur .dot{background:#fff;border-color:var(--g);color:var(--dg);box-shadow:0 0 0 6px rgba(5,168,84,.35)}
+.st:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
+.rule{background:var(--soft);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.rule h3{margin:0 0 4px;font-size:16px;color:var(--acc)}
+.rule h3 .en{display:block;margin-top:2px}
+.rule p{margin:0;font-size:15px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.filters button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px/1.2 inherit;padding:8px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--dg);border-color:var(--dg);color:#fff}
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gr);transform:translateY(-1px)}
+.card.cur{border:2px solid var(--g)}
+.card.lock{opacity:.78}
+.hd{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px clamp(16px,2.6vw,24px);background:var(--soft);cursor:pointer;border:0;width:100%;text-align:inherit;color:inherit;font:inherit}
+.card.cur .hd{background:var(--gsoft)}
+.card.done .hd{background:color-mix(in srgb,var(--g) 8%,var(--card))}
+.num{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--dg);color:#fff;font:700 21px/1 "Inter Tight",sans-serif;position:relative}
+.card.done .num{background:var(--g)}
+.card.cur .num{background:#fff;color:var(--dg);box-shadow:0 0 0 3px var(--g) inset}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--accink)}
+.ico svg{width:26px;height:26px}
+.ttl .h{display:block;margin:0;font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.3}
+.ttl .h .en{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:.82em}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.ok{background:var(--g);border-color:var(--g);color:#fff}
+.pill.now{background:var(--dg);border-color:var(--dg);color:#fff}
+.chev{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut);transition:transform .25s}
+.card.open .chev{transform:rotate(180deg)}
+.bd{padding:18px clamp(16px,2.6vw,24px) 20px;display:none}
+.card.open .bd{display:block}
+.obj{margin:0 0 14px;font-weight:500;font-size:17px;padding:12px 14px;border-radius:12px;background:var(--gsoft)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;margin:0}
+.pts li::before{content:counter(p);counter-increment:p;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--dg);color:#fff;font:700 13px/1 "Inter Tight",sans-serif;margin-top:2px}
+.pts{counter-reset:p}
+.awc{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.awc .th{width:96px;aspect-ratio:4/5;padding:0;border:2px solid var(--u,var(--g));border-radius:12px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 3px 10px rgba(11,70,68,.18);transition:transform .2s}
+.awc .th:hover,.awc .th:focus-visible{transform:translateY(-2px) scale(1.03)}
+.awc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.awc .tx{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.awc .tx b{font-size:16px;display:block;margin-bottom:2px}
+.awc .row{display:flex;flex-wrap:wrap;gap:8px}
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,560px);width:100%}
+#lb::backdrop{background:rgba(6,30,29,.82)}
+#lb .box{background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#lb img{width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:10px;display:block;background:#fff}
+#lb .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#lb .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#lb .seg button{min-height:44px;padding:8px 16px;border:0;background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#lb .seg button[aria-pressed=true]{background:var(--dg);color:#fff}
+#lb .x{min-width:44px}
+.task{margin-top:16px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;border:1px dashed var(--gr);background:var(--soft);font-size:15px}
+.task svg{width:28px;height:28px;color:var(--accink)}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.src span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:var(--card);font:500 15px/1.2 inherit;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--g)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.vid{background:var(--g);border-color:var(--g);color:#fff}
+.btn.main{background:var(--dg);border-color:var(--dg);color:#fff}
+.btn.vid:hover,.btn.main:hover{filter:brightness(1.08)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none;border-style:dashed}
+.btn:focus-visible,.hd:focus-visible,.tg input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
+.tg{display:inline-flex;align-items:center;gap:10px;margin-inline-start:auto;font-weight:500;min-height:44px;cursor:pointer;user-select:none}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg .sw{width:50px;height:28px;border-radius:999px;background:var(--gr);position:relative;transition:background .2s;flex:none}
+.tg .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.tg input:checked+.sw{background:var(--g)}
+.tg input:checked+.sw::after{inset-inline-start:25px}
+.tg input:disabled+.sw{opacity:.5}
+.note{font-size:14px;color:var(--mut)}
+.callout{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--gsoft);border:1px solid color-mix(in srgb,var(--g) 35%,transparent);font-size:15px}
+.end{background:var(--dg);color:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);margin-top:22px}
+.end input{font:16px inherit;padding:10px 12px;border-radius:10px;border:2px solid #fff;min-width:min(100%,280px);min-height:44px}
+.end .next{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;gap:4px}
+.end .btn{border-color:#fff;color:#fff;background:transparent}
+.refs li{margin:10px 0}
+a{color:var(--accink)}
+.bd a:not(.btn),.rule a{font-weight:500}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+@media(max-width:600px){.hd{grid-template-columns:auto minmax(0,1fr) auto}.ico{display:none}.num{width:44px;height:44px;font-size:18px}.tg{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.line .fill,.chev,.card,.tg .sw,.tg .sw::after,.dot{transition:none}html{scroll-behavior:auto}}
+.ico{background:var(--u,var(--dg));border-color:var(--u,var(--dg));color:var(--uink,#fff)}
+.pts li::before{background:var(--u,var(--dg));color:var(--uink,#fff)}
+.obj{background:color-mix(in srgb,var(--u,var(--g)) 11%,var(--card))}
+.task svg{color:var(--u,var(--g))}
+.card.lock .ico{filter:saturate(.7)}
+</style>
+</head>
+<body data-lang="both">
+<header class="band">
+ <figure class="hero"><img src="https://lh3.googleusercontent.com/d/1cfLXkRJiI0JSJpDdazcHfYuMV1bBb4Z4" alt="مكتب إدارة البيانات – مجمع الملك فهد الطبي العسكري | Data Management Office – King Fahd Military Medical Complex"></figure>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1><span class="ar">رحلة مختص بيانات الأعمال</span><span class="en" style="display:block">Business Data Specialist Journey</span></h1>
+    <p class="lead ar">مسار تأهيل إلزامي يجتازه كل مختص بيانات أعمال (BDS) قبل بدء عمله مع مكتب إدارة البيانات، ويستند إلى ضوابط مكتب إدارة البيانات الوطنية ونظام حماية البيانات الشخصية والسياسات الوزارية وسياسة لجنة حوكمة البيانات.</p>
+    <p class="lead en">A mandatory qualification route every Business Data Specialist completes before starting work with the Data Management Office, based on NDMO controls, the PDPL, ministry data policies and the Data Governance Committee policy.</p>
+   </div>
+   <div class="lang" role="group" aria-label="اللغة | Language">
+    <button id="l-both" data-l="both" aria-pressed="true">عربي + English</button>
+    <button id="l-ar" data-l="ar" aria-pressed="false">العربية</button>
+    <button id="l-en" data-l="en" aria-pressed="false">English</button>
+   </div>
+  </div>
+  <div class="prog"><b id="pct">0%</b><span class="ar">من الرحلة مكتمل</span><span class="en">of the journey complete</span></div>
+  <nav class="route" aria-label="محطات الرحلة | Journey stations"><div class="line" id="line"><div class="fill" id="fill"></div></div></nav>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2><span class="ar">شروط إتمام الرحلة</span> <span class="en sub" style="display:block">Completion requirements</span></h2>
+  <div class="rules">
+   <div class="rule"><h3><span class="ar">الاختبارات</span> <span class="en sub">Quizzes</span></h3><p class="ar">اجتياز اختبار كل وحدة بخمس إجابات صحيحة من ست على الأقل.</p><p class="en sub">Pass each unit quiz with at least 5 of 6 correct.</p></div>
+   <div class="rule"><h3><span class="ar">الاختبار النهائي</span> <span class="en sub">Final exam</span></h3><p class="ar">20 من 25 على الأقل (80٪)، وهي درجة النجاح المعتمدة لتدريب حماية البيانات.</p><p class="en sub">At least 20 of 25 (80%), the pass mark set for data protection training.</p></div>
+   <div class="rule"><h3><span class="ar">ملف المهام التطبيقية للقسم</span> <span class="en sub">Department practical tasks workbook</span></h3><p class="ar">ملف Excel قصير من ثلاث أوراق يستغرق نحو 30 إلى 45 دقيقة، وأغلب خاناته قوائم اختيار: أصول القسم وتصنيفها (الوحدتان 2 و3)، وملاحظة جودة (الوحدة 4)، وتعريف مؤشرين (الوحدة 5). يُسلَّم مرة واحدة مع الاختبار النهائي، وما تكتبه فيه يصبح النسخة الأولى من سجل بيانات قسمك لدى المكتب. <a href="https://drive.google.com/uc?export=download&id=1yVjmfhUY-CrKABX1Bk5N9c--Cew_dKjn" target="_blank" rel="noopener">تنزيل الملف</a></p><p class="en sub">A short three-sheet Excel workbook (about 30–45 minutes, mostly drop-down lists): department assets and classification (Units 2–3), one quality issue (Unit 4) and two indicator definitions (Unit 5). Submit it once, with the final exam; it becomes the first version of your department's data record with the DMO. <a href="https://drive.google.com/uc?export=download&id=1yVjmfhUY-CrKABX1Bk5N9c--Cew_dKjn" target="_blank" rel="noopener">Download the workbook</a></p></div>
+   <div class="rule"><h3><span class="ar">مسار ممثلي بيانات الأعمال (BDE)</span> <span class="en sub">BDE track</span></h3><p class="ar">يُتم ممثل بيانات الأعمال (BDE) محطة المدخل والوحدة 1 (الأدوار والمسؤوليات) ويجتاز اختبارها، أما الرحلة كاملة فهي لمختصي بيانات الأعمال (BDS).</p><p class="en sub">A Business Data Executive (BDE) completes the foundations station and Unit 1 (roles and responsibilities) and passes its quiz; the full journey is for Business Data Specialists (BDS).</p></div>
+   <div class="rule"><h3><span class="ar">الاعتماد</span> <span class="en sub">Certification</span></h3><p class="ar">يعتمد المكتب المختص بعد التحقق من النتائج، ويُجدَّد التدريب سنويًا.</p><p class="en sub">The DMO certifies the specialist after checking results; training is refreshed yearly.</p></div>
+  </div>
+  <div class="callout"><div class="ar blk"><b>مهم:</b> اختر اسمك وإدارتك من القائمة في بداية كل نموذج واختبار، وأكّد إتمام المحطة قبل الإجابة. إن لم تجد اسمك فاختر «أخرى» واكتب اسمك الكامل بالصيغة نفسها في كل مرة، لأن نتائجك تصل تلقائيًا إلى سجل مكتب إدارة البيانات وتُجمع بالاسم.</div><div class="en sub blk"><b>Important:</b> at the start of every form and quiz, choose your name and department from the list and confirm you completed the station. If your name is not listed, choose «Other» and type your full name the same way every time; your results reach the DMO record automatically and are matched by name.</div></div>
+  <p class="note ar">علامات الإتمام في هذه الصفحة لمتابعتك الشخصية وتُحفظ في جهازك فقط، أما السجل الرسمي فهو نتائج النماذج والاختبارات.</p>
+  <p class="note en">The ticks on this page are for your own tracking and stay on your device; the official record is your form and quiz results.</p>
+  <div class="filters" role="group" aria-label="عرض المحطات | Show stations">
+   <button type="button" data-f="all" aria-pressed="true">الكل | All</button>
+   <button type="button" data-f="todo" aria-pressed="false">المتبقية | Remaining</button>
+   <button type="button" data-f="done" aria-pressed="false">المكتملة | Completed</button>
+   <button type="button" data-x="open" aria-pressed="false">فتح الكل | Expand all</button>
+  </div>
+  <div class="cards" id="cards"></div>
+
+  <div class="end" id="end">
+   <h2><span class="ar">المحطة الأخيرة: الاعتماد</span> <span class="en" style="display:block;font-size:.7em">Final stop: certification</span></h2>
+   <p class="ar">تصل إجاباتك ونتائج اختباراتك إلى مكتب إدارة البيانات، ويتابع المكتب نتائج كل متدرب، ويتحقق من استلام ملف المهام التطبيقية للقسم، ثم يتواصل معك بخصوص الاعتماد.</p>
+   <p class="en">Your answers and quiz results reach the Data Management Office, which follows each trainee's results, checks that the department practical tasks workbook has been received, and then contacts you about certification.</p>
+   <p class="ar" style="margin-top:12px">للاستفسار: Dmo@kfmmcmed.net</p><p class="en">Questions: Dmo@kfmmcmed.net</p>
+   <div class="next"><span class="ar"><b>الرحلة التدريبية القادمة:</b> طرق استخراج البيانات ومعالجتها.</span><span class="en"><b>Next training journey:</b> data extraction and processing methods.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+ <div class="wrap refs">
+  <h2><span class="ar">المراجع الرسمية</span> <span class="en sub" style="display:block">Official references</span></h2>
+  <ul>
+   <li><span class="ar">ضوابط ومواصفات إدارة البيانات الوطنية وحماية البيانات الشخصية – مكتب إدارة البيانات الوطنية (15 مجالًا، 77 ضابطًا، 191 مواصفة).</span><div class="en sub">National Data Management and Personal Data Protection Standards – NDMO (15 domains, 77 controls, 191 specifications).</div></li>
+   <li><span class="ar">السياسات الوطنية لحوكمة البيانات (التصنيف، المشاركة، حماية البيانات الشخصية) – الهيئة السعودية للبيانات والذكاء الاصطناعي:</span> <a href="https://sdaia.gov.sa/ndmo/Files/PoliciesAr.pdf">sdaia.gov.sa/ndmo</a><div class="en sub">National Data Governance Policies (classification, sharing, personal data protection) – SDAIA: <a href="https://sdaia.gov.sa/ndmo/Files/PoliciesEn001.pdf">English PDF</a>.</div></li>
+   <li><span class="ar">نظام حماية البيانات الشخصية ولائحته التنفيذية:</span> <a href="https://uqn.gov.sa/details?p=18347">النظام</a> · <a href="https://uqn.gov.sa/details?p=23595">اللائحة</a><div class="en sub">Personal Data Protection Law (PDPL) and its Implementing Regulations; English text: <a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf">SDAIA PDF</a>.</div></li>
+   <li><span class="ar">السياسات الوزارية لإدارة البيانات وحوكمتها (التصنيف، الجودة، البيانات الوصفية، البيانات الرئيسية والمرجعية).</span><div class="en sub">Ministry data management and governance policies (classification, quality, metadata, master and reference data).</div></li>
+   <li><span class="ar">سياسة حوكمة البيانات وإدارتها الصادرة عن لجنة حوكمة البيانات KFMMC-PP-PROGADM-8008 (قيد الاعتماد)، ودليل التعريفات المؤسسي (أمين).</span><div class="en sub">Data Governance Committee policy on data governance and management, KFMMC-PP-PROGADM-8008 (under approval) and the Amin enterprise glossary.</div></li>
+   <li><span class="ar">إطار DAMA-DMBOK لمجالات إدارة البيانات.</span><div class="en sub">DAMA-DMBOK data management framework.</div></li>
+  </ul>
+  <p class="note ar">السياسات الوزارية وسياسة لجنة حوكمة البيانات متاحة لدى مكتب إدارة البيانات.</p><p class="note en">Ministry policies and the Data Governance Committee policy are available from the DMO.</p>
+ </div>
+</section>
+<footer class="band"><div class="wrap"><span class="ar">مكتب إدارة البيانات – مجمع الملك فهد الطبي العسكري</span> · <span class="en">Data Management Office – King Fahd Military Medical Complex</span></div></footer>
+
+<dialog id="lb" aria-label="البطاقة التوعوية | Awareness card"><div class="box">
+ <img id="lbi" src="" alt="">
+ <div class="bar">
+  <div class="seg" role="group" aria-label="لغة البطاقة | Card language"><button type="button" data-cl="ar" aria-pressed="true">العربية</button><button type="button" data-cl="en" aria-pressed="false">English</button></div>
+  <div class="row" style="display:flex;gap:8px"><button class="btn" type="button" id="lbd">تنزيل | Download</button><button class="btn x" type="button" id="lbx" aria-label="إغلاق | Close">✕</button></div>
+ </div></div></dialog>
+<script>
+{
+const F='https://docs.google.com/forms/d/e/';
+const Q={pre:F+'1FAIpQLSdjg_vpSF8C4xx00vjEkzNwjF4eFmHjEMPpiLLM9Pg-btTqXQ/viewform',u1:F+'1FAIpQLSddMa5urBwv_FfC5cmnH3hkLn-dwYsbesdELEBFQykt_-3Ugg/viewform',u2:F+'1FAIpQLSeAy09512tsHfAAGKkVkJWH3Y9WUTEwp6B4xgCTD939xPoeyg/viewform',u3:F+'1FAIpQLScLqldfEkvHOr3kQyv1rXHrbEVeEpCmYg0BHMZzv1aa9rdXhw/viewform',u4:F+'1FAIpQLSdZdd9hcq1raAdNjIGPK3o49bqoKAoXihH_XJ26SbKcN9vnog/viewform',u5:F+'1FAIpQLSdmOirziIP0djtWG_Muxq4pje2bkqr2qfpgfFmL2aoNe6NHow/viewform',u6:F+'1FAIpQLSdUaxPVp0AerbSFk6iDGDSsiZMiWo8zBZrAbDIPQX3ajAITbg/viewform',u7:F+'1FAIpQLSflouDIPGa1D-eaE4qoIRmZoM3nuEsP0-n-mfwIcFo80wTrlQ/viewform',u8:F+'1FAIpQLSfZgemNSzepx2Bi0GvpoYGF4qe2PSnsJWsoM-kl5-SpEwbgfg/viewform',fin:F+'1FAIpQLSetFgw1N-ESfjL-nO196FIQBPhryE4RjPYZkIJOfzRvuGnIfA/viewform',post:F+'1FAIpQLSeNo6XegZRKDkKWgT5dn6mKqJr_G1DSs-mVfH_xupxiVMp8XQ/viewform'};
+// روابط الفيديو على Google Drive تُضاف هنا | Drive video links go here
+const DV='https://drive.google.com/file/d/';
+const V={v0:DV+'1iZnd1rdmJijjg8-wDHB66cZdVdGuGB7x/view',v1:DV+'1QQsSnzcUq3OlMLecHNI5UAm6s19NqSMK/view',v2:DV+'1wvXQZOaecBSUvVmn0_5wodchlqrNuHmX/view',v3:DV+'18HNOKU6yHk-8rCAQUz7R760_SE6uQNZG/view',v4:DV+'1LVeNyjRppiLTOP5wJl0_A4SMe8JS22Q2/view',v5:DV+'1rWejzv3EU5_58uC8NQLe_UmVu3CqlXfO/view',v6:DV+'1SE-K-1BAhxuA-y3IOnHoWAC_7fRdoJhb/view',v7:DV+'1xGquY4HafmubK6gb5SMVz8D3LXIhR8Xf/view',v8:DV+'1X3Ybeb87fj52x1jvt19RvdkO8COpKVZn/view'};
+const KF='سياسة لجنة حوكمة البيانات (قيد الاعتماد) | Data Governance Committee policy (draft)',ND='NDMO',PD='PDPL',MOD='السياسات الوزارية | Ministry policies';
+const PN=['','السياسات الوطنية لحوكمة البيانات (PDF) | National data governance policies','https://sdaia.gov.sa/ndmo/Files/PoliciesAr.pdf'],
+ PNE=['','National Data Governance Policies (PDF, English)','https://sdaia.gov.sa/ndmo/Files/PoliciesEn001.pdf'],
+ PDL=['','نظام حماية البيانات الشخصية | PDPL text','https://uqn.gov.sa/details?p=18347'],
+ PDR=['','اللائحة التنفيذية للنظام | PDPL implementing regulation','https://uqn.gov.sa/details?p=23595'],
+ PDE=['','PDPL (PDF, English – SDAIA)','https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf'];
+const S=[
+{a:'البداية',e:'Start',t:'15 د | 15 min',o:['التعرف على الرحلة وشروطها، وتعبئة الاستبيان القبلي.','Understand the journey and its requirements; complete the pre-survey.'],
+ p:[['يُشترط لمختصي بيانات الأعمال وممثليها إتمام تدريب الدور الذي يقدمه مكتب إدارة البيانات قبل مباشرة مهامهم، مع تحديث سنوي.','BDEs and BDSs must complete DMO role training before taking up their duties, with a yearly refresher.'],
+    ['تتكون الرحلة من مدخل وثماني وحدات، ولكل وحدة: مقطع، ومحتوى، واختبار، وفي الوحدات من 2 إلى 5 مهمة تطبيقية قصيرة على بيانات القسم.','The journey has a foundations stop and eight units; each has a video, content and a quiz, and Units 2–5 add a short practical task on your department\'s data.'],
+    ['لا تُدخل أي بيانات مرضى حقيقية في أي مهمة؛ المطلوب وصف البيانات لا البيانات نفسها.','Never enter real patient data in any task; describe the data, not the data itself.']],
+ s:[KF],l:[['main','الاستبيان القبلي | Pre-survey',Q.pre]]},
+{a:'المدخل: حوكمة البيانات وإدارتها',e:'Foundations: data governance and management',t:'30 د | 30 min',v:'v0',o:['التمييز بين الحوكمة والإدارة، ومعرفة الإطار التنظيمي الملزم.','Distinguish governance from management and know the binding framework.'],
+ p:[['البيانات أصل من أصول المنشأة، تُدار بالعناية التي تُدار بها الموارد البشرية والمالية.','Data is an organisational asset, managed with the same care as people and finances.'],
+    ['حوكمة البيانات تحدد السياسات والأدوار وصلاحيات القرار، وإدارة البيانات تنفّذ الأنشطة اليومية للجمع والحفظ والجودة والإتاحة والحماية.','Governance sets policies, roles and decision rights; management carries out daily collection, storage, quality, provision and protection.'],
+    ['دورة حياة البيانات: الإنشاء أو الجمع، ثم الحفظ، ثم الاستخدام والمشاركة، ثم الأرشفة، ثم الإتلاف.','Data lifecycle: create or collect, store, use and share, archive, destroy.'],
+    ['تتكون ضوابط مكتب إدارة البيانات الوطنية من 15 مجالًا و77 ضابطًا و191 مواصفة، وتشمل البيانات بكل أشكالها: الورقية والإلكترونية والبريد والتسجيلات.','NDMO standards have 15 domains, 77 controls and 191 specifications, covering data in every form: paper, electronic, email and recordings.'],
+    ['الإطار الملزم للمجمع: ضوابط مكتب إدارة البيانات الوطنية، ونظام حماية البيانات الشخصية ولائحته، والسياسات الوزارية، وسياسة حوكمة البيانات وإدارتها الصادرة عن لجنة حوكمة البيانات.','The complex\'s binding framework: NDMO controls, the PDPL and its regulations, ministry data policies, and the Data Governance Committee policy on data governance and management.']],
+ s:[ND,PD,MOD,KF,'DAMA-DMBOK'],l:[PN,PNE]},
+{a:'الوحدة 1: الأدوار والمسؤوليات',e:'Unit 1: Roles and responsibilities',t:'45 د | 45 min',v:'v1',q:'u1',o:['معرفة من يقرر، ومن يُساءل، ومن ينفّذ في بيانات القسم.','Know who decides, who is accountable and who executes for department data.'],
+ p:[['لجنة حوكمة البيانات تعتمد السياسات وتحسم القرارات، ومكتب إدارة البيانات هو الجهة التشغيلية للبرنامج.','The Data Governance Committee approves policies and decisions; the DMO is the programme\'s operational engine.'],
+    ['لكل مجال بيانات ممثل بيانات أعمال (BDE) واحد مُساءل، ومختص بيانات أعمال (BDS) واحد على الأقل.','Every data domain has one accountable BDE and at least one BDS.'],
+    ['ممثل بيانات الأعمال يملك بيانات المجال ويعتمد تعريفاتها وتصنيفها، ويُساءل عن جودتها.','The BDE owns the domain\'s data, approves its definitions and classification, and is accountable for its quality.'],
+    ['مختص بيانات الأعمال يتولى الإشراف اليومي على البيانات ومتابعة جودتها، ويسجّل أي مشكلة متكررة ويبلغ بها ممثل بيانات الأعمال مع تحليل سببها الجذري.','The BDS oversees the data day to day and follows its quality; they log any recurring issue, inform the BDE and analyse its root cause.'],
+    ['تقنية المعلومات أمين تقني على البيانات: تشغّل الأنظمة وتطبّق الضوابط التقنية والصلاحيات، ولا تملك قرارات الأعمال المتعلقة بالبيانات.','IT is the technical custodian: it runs the systems and applies technical controls and access rights, but does not own business decisions about the data.'],
+    ['مسؤول حماية البيانات الشخصية يتابع الالتزام بالنظام، ويدير حقوق أصحاب البيانات والحوادث.','The DPO monitors PDPL compliance and manages data subject rights and incidents.'],
+    ['مسار الاعتماد: المختص يُعدّ ويتحقق، ثم الممثل يعتمد، ثم المكتب يراجع ويرسل.','Approval path: the BDS prepares and checks, the BDE approves, the DMO reviews and sends.']],
+ s:[KF,ND]},
+{a:'الوحدة 2: أصول البيانات وحصرها',e:'Unit 2: Data assets and inventory',t:'45 د | 45 min',v:'v2',q:'u2',o:['حصر أهم أصول بيانات القسم وتوصيفها.','Inventory and describe the department\'s main data assets.'],
+ p:[['أصل البيانات: مجموعة بيانات ذات قيمة تنشئها الإدارة أو تستخدمها، أيًّا كانت وسيلة حفظها.','A data asset is a valuable set of data the department creates or uses, whatever the medium.'],
+    ['أماكنها: الأنظمة الإلكترونية، والجداول، والسجلات الورقية، والتقارير، والمراسلات، وقواعد البيانات المحلية.','They live in systems, spreadsheets, paper records, reports, correspondence and local databases.'],
+    ['عناصر التوصيف: المسمى والوصف، والمصدر ومكان الحفظ، والمالك والمسؤول عن التحديث، ودورية التحديث، والجهات المستخدمة، واحتواؤه على بيانات شخصية.','Description elements: name and description, source and storage, owner and updater, update frequency, users, and presence of personal data.'],
+    ['فهرس البيانات سجل موحد للأصول يسهّل الوصول إليها ويحدد المسؤولية عنها.','The data catalogue is one register of assets that eases access and assigns responsibility.'],
+    ['يحدّث مختص بيانات الأعمال توصيف أصول الإدارة بإشراف ممثل بيانات الأعمال الذي يعتمده.','The BDS keeps the department\'s asset descriptions up to date, under the oversight and approval of the BDE.']],
+ s:[ND,MOD],k:['الورقة 1 في ملف المهام: اكتب من 3 إلى 5 من أهم مجموعات بيانات قسمك (الاسم، والوصف، ومكان الحفظ، والمسؤول، والدورية، ووجود بيانات شخصية).','Workbook sheet 1: list 3–5 of your department\'s most important datasets (name, description, storage, owner, frequency, personal data).']},
+{a:'الوحدة 3: تصنيف البيانات',e:'Unit 3: Data classification',t:'45 د | 45 min',v:'v3',q:'u3',o:['اقتراح مستوى التصنيف الصحيح لكل أصل ومعرفة ما يترتب عليه.','Propose the right classification level for each asset and know what follows.'],
+ p:[['يُحدَّد المستوى بحسب الأثر المترتب على الإفصاح دون تصريح، على المصلحة الوطنية وأعمال الجهات والأفراد والبيئة، ويُعتمد أعلى أثر.','The level follows the impact of unauthorised disclosure on the national interest, organisations, individuals and the environment; the highest impact applies.'],
+    ['المستويات: سري للغاية (أثر بالغ الخطورة)، سري (جسيم)، مقيد (محدود)، عام (لا أثر).','Levels: Top Secret (exceptionally grave), Secret (serious), Restricted (limited), Public (none).'],
+    ['البيانات غير المصنفة تُعامل بأعلى درجات الحماية حتى يُستكمل تصنيفها، وتجميع البيانات قد يرفع مستواها.','Unclassified data gets the highest protection until classified; aggregation can raise the level.'],
+    ['يقترح المختص المستوى، ويعتمده مالك البيانات، ويُراجع دوريًا مع تسجيل تاريخ الاعتماد والمراجعة.','The BDS proposes, the owner approves, and the level is reviewed periodically with approval and review dates recorded.']],
+ s:[ND,MOD],l:[PN],k:['أكمل الورقة 1: اختر المستوى المقترح لكل مجموعة، واكتب سببه في سطر واحد.','Complete sheet 1: choose the proposed level for each dataset and give the reason in one line.']},
+{a:'الوحدة 4: جودة البيانات',e:'Unit 4: Data quality',t:'50 د | 50 min',v:'v4',q:'u4',o:['قياس جودة البيانات ومعالجة أخطائها من سببها.','Measure data quality and fix errors at their cause.'],
+ p:[['جودة البيانات: مدى ملاءمتها للغرض الذي تُستخدم من أجله.','Data quality is fitness for the intended purpose.'],
+    ['الأبعاد التسعة: الدقة، والاكتمال، والاتساق، والحداثة، والتوقيت، والتفرّد، والسلامة، والمطابقة، والنطاق.','Nine dimensions: accuracy, completeness, consistency, currency, timeliness, uniqueness, integrity, conformity, range.'],
+    ['القياس مثال: نسبة الاكتمال = (السجلات المكتملة ÷ الإجمالي) × 100.','Measurement example: completeness = (complete records ÷ total) × 100.'],
+    ['دورة المعالجة: الاكتشاف، ثم التسجيل، ثم تحليل السبب الجذري، ثم التصحيح، ثم منع التكرار.','Issue cycle: detect, log, root cause, correct, prevent.'],
+    ['قاعدة 1–10–100: كلفة الخطأ تتضاعف كلما تأخر اكتشافه؛ فمنعه عند الإدخال أقل كلفة بكثير من تصحيحه لاحقًا أو تحمّل أثره.','The 1–10–100 rule: an error costs more the later it is caught; preventing it at entry costs far less than correcting it later or bearing its impact.'],
+    ['قبل إرسال أي إحصائية: طابِق المجاميع، وقارِن بالفترة السابقة، وافحص القيم الشاذة؛ فالتغير غير المبرر عن الفترة السابقة مؤشر قوي على خطأ.','Before sending any statistic: reconcile totals, compare with the previous period and check outliers; an unexplained change from the previous period is a strong sign of error.']],
+ s:[MOD,ND],k:['الورقة 2 في ملف المهام: ملاحظة جودة واحدة من واقع قسمك، والبُعد المتأثر، وقاعدة بسيطة تمنع تكرارها.','Workbook sheet 2: one real quality issue from your department, the affected dimension and a simple rule to prevent it.']},
+{a:'الوحدة 5: البيانات الوصفية والتعريفات',e:'Unit 5: Metadata and definitions',t:'45 د | 45 min',v:'v5',q:'u5',o:['توثيق تعريف موحد لكل مؤشر يرسله القسم.','Document one agreed definition for every indicator the department sends.'],
+ p:[['البيانات الوصفية بيانات تصف البيانات: تعريفها ومصدرها ومالكها وطريقة حسابها.','Metadata is data about data: definition, source, owner and calculation.'],
+    ['أنواعها: للأعمال (المعنى والمالك)، وتقنية (البنية والحقول)، وتشغيلية (المصدر والدورية وسجل التغيير).','Types: business (meaning, owner), technical (structure, fields), operational (source, frequency, change log).'],
+    ['عناصر تعريف المؤشر: الاسم والتعريف، والبسط والمقام، والمصدر، والدورية، والمالك.','Indicator definition: name and definition, numerator and denominator, source, frequency, owner.'],
+    ['اختلاف التعريف بين إدارتين يُنتج رقمين مختلفين للمؤشر نفسه؛ والمرجع الموحد في المجمع دليل التعريفات المؤسسي (أمين).','Different definitions give different numbers for one indicator; the single reference is the Amin enterprise glossary.'],
+    ['نسب البيانات (Data Lineage): تتبّع مسار الرقم من مصدره مرورًا بكل معالجة حتى يصل إلى التقرير، ويساعد على معرفة أين حدث الخطأ ومن المسؤول عن تصحيحه.','Data lineage traces a figure from its source through each processing step to the report; it shows where an error occurred and who should fix it.']],
+ s:[MOD,KF],k:['الورقة 3 في ملف المهام: تعريف مؤشرين يستخدمهما قسمك بصيغة دليل أمين.','Workbook sheet 3: define two indicators your department uses in the Amin format.']},
+{a:'الوحدة 6: البيانات الرئيسية والمرجعية',e:'Unit 6: Master and reference data',t:'40 د | 40 min',v:'v6',q:'u6',o:['استخدام القوائم والرموز المعتمدة والإبلاغ عن السجلات المكررة.','Use approved lists and codes and report duplicate records.'],
+ p:[['البيانات الرئيسية: الكيانات المشتركة بين الأنظمة، ويحكم المجمع منها: المريض، والممارس، والموقع والسرير، والخدمة والإجراء، والقسم، والدواء والصنف، والمورد، وخطة التأمين، والأصول.','Master data are entities shared across systems; KFMMC governs Patient, Provider, Location/Bed, Service/Procedure, Department, Drug/Item, Vendor, Insurance Plan and Asset.'],
+    ['البيانات المرجعية: القوائم والرموز المعتمدة، مثل التخصصات ورموز التشخيص (ICD-10) وأنواع الزيارات.','Reference data are approved lists and codes, such as specialties, ICD-10 diagnosis codes and visit types.'],
+    ['السجل الذهبي هو النسخة الموحدة المعتمدة لكل كيان، ويُعتمد فهرس واحد للمريض مصدرًا لهويته في جميع الأنظمة.','The golden record is the single approved version of each entity; one Patient Master Index is the source of patient identity.'],
+    ['لا تُنشأ رموز محلية؛ تُطلب الإضافة عبر مكتب إدارة البيانات.','Never create local codes; request additions through the DMO.']],
+ s:[MOD,KF]},
+{a:'الوحدة 7: حماية البيانات الشخصية',e:'Unit 7: Personal data protection',t:'50 د | 50 min',v:'v7',q:'u7',o:['تطبيق مبادئ النظام، ومعرفة حقوق صاحب البيانات وكيفية الإبلاغ عن الحوادث.','Apply PDPL principles, know data subject rights and how to report incidents.'],
+ p:[['البيانات الشخصية كل بيان يؤدي إلى معرفة الفرد بشكل مباشر أو غير مباشر، والبيانات الصحية بيانات حساسة.','Personal data is anything that identifies a person directly or indirectly; health data is sensitive.'],
+    ['المبادئ: تحديد الغرض، والحد الأدنى من البيانات، وقصر الوصول على المخوّلين، والقنوات المعتمدة، والإتلاف عند انتفاء الحاجة.','Principles: defined purpose, data minimisation, authorised access only, approved channels, destruction when no longer needed.'],
+    ['حقوق صاحب البيانات: العلم، والوصول، وطلب التصحيح أو الإتلاف أو التقييد، والحصول على نسخة، والاعتراض، وسحب الموافقة.','Data subject rights: to be informed, access, correction, destruction or restriction, a copy, objection, withdrawal of consent.'],
+    ['يُبلَّغ مكتب إدارة البيانات ومسؤول حماية البيانات فور اكتشاف أي حادثة (تقترح سياسة لجنة حوكمة البيانات خلال ساعة)، وتتولى الجهة المختصة الإبلاغ الخارجي الذي تحدده اللائحة التنفيذية خلال 72 ساعة.','Report any incident to the DMO and DPO at once (the draft Data Governance Committee policy says within one hour); the competent party handles external notification, which the regulations set at 72 hours.']],
+ s:[PD,ND,KF],l:[PDL,PDR,PDE]},
+{a:'الوحدة 8: مشاركة البيانات والإحصاءات',e:'Unit 8: Data sharing and statistics',t:'50 د | 50 min',v:'v8',q:'u8',o:['إعداد الإحصائية وتمريرها عبر المسار المعتمد بعد ضوابط التحقق.','Prepare statistics and pass them through the approved path after the checks.'],
+ p:[['مبادئ مشاركة البيانات: ثقافة المشاركة، ومشروعية الغرض، والوصول المصرح به، والشفافية، والمسؤولية المشتركة، وأمن البيانات، والاستخدام الأخلاقي.','Sharing principles: sharing culture, lawful purpose, authorised access, transparency, shared responsibility, data security, ethical use.'],
+    ['تمر جميع البيانات الخارجة من المجمع عبر مكتب إدارة البيانات، وتحكم كل مشاركة خارجية اتفاقية مشاركة بيانات قبل نقلها.','All outbound data passes through the DMO, and every external share is governed by a data sharing agreement first.'],
+    ['ضوابط التحقق الستة: اكتمال البيانات، وخلوّها من التكرار، ومطابقتها للصيغة المطلوبة، ووقوع قيمها ضمن النطاق المنطقي، وخلوّها من البيانات الشخصية الزائدة، واعتمادها من ممثل بيانات الأعمال.','Six checks: completeness, no duplicates, conformity to the required format, values within the logical range, no excess personal data, and approval by the BDE.'],
+    ['التغير الكبير عن الفترة السابقة قد يكون حقيقيًا أو خطأً، وفي الحالتين يُتحقق من سببه وتُوثَّق ملاحظة قبل الاعتماد.','A large change from the previous period may be real or an error; either way, verify the cause and document a note before approval.'],
+    ['يُرفض الطلب الوارد عبر تطبيقات المراسلة أو البريد الشخصي ويوجَّه إلى القناة المعتمدة.','Requests via messaging apps or personal email are redirected to the approved channel.']],
+ s:[ND,KF],l:[PN]},
+{a:'التقييم النهائي',e:'Final assessment',t:'40 د | 40 min',q:'fin',o:['إثبات الجاهزية باختبار شامل وتسليم ملف المهام التطبيقية للقسم.','Prove readiness with a full exam and the department practical tasks workbook.'],
+ p:[['الاختبار النهائي 25 سؤالًا ودرجة النجاح 20.','The final exam has 25 questions; pass mark 20.'],
+    ['سلّم ملف المهام التطبيقية للقسم (ثلاث أوراق قصيرة) إلى مكتب إدارة البيانات مع الاختبار النهائي.','Submit the department practical tasks workbook (three short sheets) to the DMO with the final exam.'],
+    ['عبّئ الاستبيان البعدي لقياس التغير في مستوى النضج.','Complete the post-survey to measure the change in maturity.']],
+ s:[KF],l:[['main','الاختبار النهائي | Final exam',Q.fin],['','الاستبيان البعدي | Post-survey',Q.post]]}
+];
+const K='bds-journey-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(a,e,tag='div')=>`<${tag} class="ar blk">${a}</${tag}><${tag} class="en sub blk">${e}</${tag}>`;
+const cur=()=>{const i=S.findIndex((x,j)=>!st[j]);return i<0?S.length:i};
+const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC=[
+ '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+ '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+ '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3A5 5 0 0 1 21 19"/>',
+ '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v6c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-6"/><path d="M4.5 11.5v6c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-6"/>',
+ '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3z"/><path d="M9 12h6M12 9v6"/>',
+ '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16.5 9"/>',
+ '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+ '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.3 3.3M17.5 6.5l-3.3 3.3M6.5 17.5l3.3-3.3M17.5 17.5l-3.3-3.3"/>',
+ '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/>',
+ '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/>',
+ '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7.6 5-2.6 5 2.6-1.6-7.6"/>'];
+const PLAY=I('<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>'),QZ=I('<path d="M9 11.5 11 13.5 15.5 9"/><rect x="4" y="3.5" width="16" height="17" rx="2.5"/>'),DOC=I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),TSK=I('<path d="M9 4h6v3H9z"/><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="m9 13.5 2 2 4-4"/>'),CHK=I('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),CHV=I('<path d="m6 9 6 6 6-6"/>');
+const UC=['#0b4644','#05a854','#009cde','#5f259f','#861f41','#eaaa00','#004c97','#00a05a','#ee2737','#29504d','#0b4644'];
+const CD=['main','card1-roles','card2-where','card3-classify','card4-quality','card5-define','card6-master','card7-beforesend','card8-checks'];
+const IMG={"main": "16zpxEwtTadE-pWS38PtLmE9W9b2cmkOR", "main-en": "1ck0SzIrvHsAwLNtuF_kFMTlmux2k4M74", "card1-roles": "1ZGnKgkUf2Z_t1GL12OJTtz13UgNYlzar", "card1-roles-en": "1hOhSX__da07JAuNDZzUAsrflX5U9AzuA", "card2-where": "1br-XFMSe6asG7XQszPXb7exoCIEvidIg", "card2-where-en": "1gOuaUiVHJgl2kZuz_dUw6YZhv18t3pMT", "card3-classify": "1KwAWWzuCt13P9t8R_cWUYAUzqXpWtzLK", "card3-classify-en": "1MQfHZWQEiM54oe_YaK7VXnJ46pgNDWn9", "card4-quality": "13ubTU1xoq8Pfq_vl7TVJLibZwWy9P_LF", "card4-quality-en": "1UOCCCQMEKsOwHC_gIWLiNrNHogP9ycuS", "card5-define": "117Pcj7QO7-DEQb19ImKMIuOICJRBE0Kt", "card5-define-en": "1wjlsWdx20Y4XjXMCA09yjyjqWAUP4MUo", "card6-master": "1YKzJnXgV81gAF0JCMIh-66sMQyu50qvf", "card6-master-en": "1gkCBpjrF_ZhNVqOQETfVwpuHFTlCMTYf", "card7-beforesend": "1eK-ruWzRFPBNUWx5W-7NF-6VHs1I-xVR", "card7-beforesend-en": "1jhklDCoh8eT5sckJeA29gHZKW0aSEeIp", "card8-checks": "1vEpUx7r-Jibf9lqiI_3xPjzJu9cv2f1N", "card8-checks-en": "19H0rJvk5Fp5_uEVp3Km525PXG0JHuJOy"};
+const CK=(i,en)=>CD[i-1]+(en?'-en':'');
+const CU=(i,en)=>'https://lh3.googleusercontent.com/d/'+IMG[CK(i,en)];
+const CDL=(i,en)=>'https://drive.google.com/uc?export=download&id='+IMG[CK(i,en)];
+const awc=i=>i>=1&&i<=CD.length?`<div class="awc"><button class="th" type="button" data-card="${i}" aria-label="عرض البطاقة التوعوية | View awareness card"><img src="${CU(i,0)}" alt="" loading="lazy" width="96" height="120"></button><div class="tx">${bi('<b>البطاقة التوعوية</b> ملخص المحطة في صفحة واحدة، للحفظ أو النشر في القسم.','<b>Awareness card</b> The station on one page, to keep or share in your department.','span')}<div class="row"><button class="btn" type="button" data-card="${i}">${DOC}عرض البطاقة | View card</button></div></div></div>`:'';
+let OPEN={},FILTER='all',ALL=false;
+function draw(){
+ const c=cur();
+ if(!(c in OPEN))OPEN[c]=true;
+ document.getElementById('cards').innerHTML=S.map((s,i)=>{
+  const cls=st[i]?'done':i===c?'cur':i>c?'lock':'';
+  const hide=(FILTER==='todo'&&st[i])||(FILTER==='done'&&!st[i]);
+  const open=ALL||OPEN[i];
+  const links=(s.l||[]).map(l=>`<a class="btn ${l[0]}" href="${l[2]}" target="_blank" rel="noopener">${l[0]==='main'?QZ:DOC}${l[1]}</a>`).join('');
+  const vid=s.v?(V[s.v]?`<a class="btn vid" href="${V[s.v]}" target="_blank" rel="noopener">${PLAY}المقطع | Video</a>`:`<span class="btn" aria-disabled="true">المقطع قريبًا | Video soon</span>`):'';
+  const quiz=s.q&&s.q!=='fin'?`<a class="btn main" href="${Q[s.q]}" target="_blank" rel="noopener">${QZ}الاختبار | Quiz</a>`:'';
+  const pill=st[i]?`<span class="pill ok">${I('<path d="m5 12.5 4.5 4.5L19 7.5"/>').replace('<svg','<svg width="14" height="14"')}مكتملة | Done</span>`:i===c?'<span class="pill now">المحطة الحالية | Current</span>':i>c?'<span class="pill">تفتح بعد المحطة السابقة | Opens next</span>':'';
+  return `<article class="card ${cls}${open?' open':''}" id="s${i}" style="--u:${UC[i]};--uink:${i===5?'#0b4644':'#fff'}" ${hide?'hidden':''}>
+   <button class="hd" type="button" data-t="${i}" aria-expanded="${open?'true':'false'}" aria-controls="b${i}">
+    <span class="num">${st[i]?CHK.replace('<svg','<svg width="24" height="24"'):i}</span>
+    <span class="ico">${I(IC[i]||IC[0])}</span>
+    <span class="ttl"><span class="h">${bi(s.a,s.e,'span')}</span><span class="tags"><span class="pill">${s.t}</span>${pill}</span></span>
+    <span class="chev">${CHV.replace('<svg','<svg width="18" height="18"')}</span>
+   </button>
+   <div class="bd" id="b${i}">
+    <p class="obj">${bi(s.o[0],s.o[1],'span')}</p>
+    <ol class="pts">${s.p.map(p=>`<li><div>${bi(p[0],p[1])}</div></li>`).join('')}</ol>
+    ${s.k?`<div class="task">${TSK}<div>${bi('<b>المهمة التطبيقية:</b> '+s.k[0],'<b>Practical task:</b> '+s.k[1])}</div></div>`:''}
+    ${awc(i)}
+    <div class="src">${s.s.map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="acts">${vid}${quiz}${links}
+     <label class="tg"><input type="checkbox" id="c${i}" data-i="${i}" ${st[i]?'checked':''} ${i>c?'disabled':''}><span class="sw"></span><span>أتممت المحطة | Station complete</span></label></div>
+   </div></article>`}).join('');
+ const L=document.getElementById('line');
+ L.querySelectorAll('.st').forEach(e=>e.remove());
+ L.insertAdjacentHTML('beforeend',S.map((s,i)=>`<a class="st ${st[i]?'done':i===c?'cur':''}" href="#s${i}" data-go="${i}"><span class="dot">${st[i]?'✓':i}</span><span>${s.a.replace(/^الوحدة \d+: /,'')}</span></a>`).join('')+`<a class="st ${c>=S.length?'cur':''}" href="#end"><span class="dot">✓</span><span>الاعتماد</span></a>`);
+ const n=S.filter((s,i)=>st[i]).length;
+ document.getElementById('pct').textContent=Math.round(n/S.length*100)+'%';
+ document.getElementById('fill').style.width=`calc((100% - 84px) * ${n/S.length})`;
+}
+document.getElementById('cards').addEventListener('click',e=>{const h=e.target.closest('.hd');if(!h)return;const i=+h.dataset.t;OPEN[i]=!(ALL||OPEN[i]);if(ALL){ALL=false;S.forEach((x,j)=>{if(j!==i)OPEN[j]=true});document.querySelector('[data-x=open]').setAttribute('aria-pressed','false')}draw()});
+document.getElementById('line').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;OPEN[+a.dataset.go]=true;if(FILTER!=='all'){FILTER='all';document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='all'))}draw()});
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){ALL=!ALL;b.setAttribute('aria-pressed',ALL);if(!ALL)OPEN={}}else{FILTER=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b))}draw()});
+document.getElementById('cards').addEventListener('change',e=>{const i=+e.target.dataset.i;if(Number.isNaN(i))return;if(e.target.checked){st[i]=1;OPEN[i]=false;OPEN[i+1]=true}else{for(let j=i;j<S.length;j++)delete st[j]}save();draw();if(e.target.checked&&i+1<S.length)document.getElementById('s'+(i+1))?.scrollIntoView({block:'start'})});
+const setL=l=>{document.body.dataset.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));st.lang=l;save()};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+if(st.lang)setL(st.lang);
+const LB=document.getElementById('lb');let LBI=1,LBE=0;
+const lbSet=()=>{const u=CU(LBI,LBE);const im=document.getElementById('lbi');im.src=u;im.alt=(LBE?'Awareness card: ':'البطاقة التوعوية: ')+(LBE?S[LBI].e:S[LBI].a);LB.querySelectorAll('[data-cl]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.cl==='en')===!!LBE))};
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;e.stopPropagation();LBI=+b.dataset.card;LBE=document.body.dataset.lang==='en'?1:0;lbSet();LB.showModal()},true);
+LB.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>{LBE=b.dataset.cl==='en'?1:0;lbSet()}));
+let DLS=null;
+document.getElementById('lbd').addEventListener('click',async()=>{const fn=`BDS-card-${CD[LBI-1]}${LBE?'-en':''}.png`;if(!DLS){const a=document.createElement('a');a.href=CDL(LBI,LBE);a.target='_blank';a.rel='noopener';a.download=fn;document.body.appendChild(a);a.click();a.remove();return;}try{const r=await fetch(CU(LBI,LBE));await DLS.save({filename:fn,data:await r.blob()})}catch(e){if(['unavailable','host_unavailable','not_granted','capability_disabled','capability_removed'].includes(e&&e.code))document.getElementById('lbd').hidden=true}});
+document.getElementById('lbx').addEventListener('click',()=>LB.close());
+LB.addEventListener('click',e=>{if(e.target===LB)LB.close()});
+draw();
+}
+</script>
+</body>
+</html>
