@@ -159,6 +159,36 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .bdeend b{color:#004c97}
 .rule .dl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:12px;background:var(--dg);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 
+/* ---- less green: light header, varied identity colours ---- */
+header.band{background:light-dark(#f2f5f6,#0c2a28);color:var(--ink)}
+.hero::after{height:6px;background:linear-gradient(90deg,#05a854 0 12.5%,#009cde 12.5% 25%,#5f259f 25% 37.5%,#861f41 37.5% 50%,#eaaa00 50% 62.5%,#004c97 62.5% 75%,#ee2737 75% 87.5%,#00a05a 87.5% 100%)}
+h1 .ar{color:light-dark(#0b4644,#fff)}h1 .en{color:light-dark(#004c97,#9fc3ea);opacity:1}
+.lang{background:light-dark(rgba(0,76,151,.08),rgba(255,255,255,.12))}
+.lang button{color:var(--ink)}
+.lang button[aria-pressed=true]{background:#004c97;color:#fff}
+.prog b{color:#004c97}
+.line::before{background:light-dark(rgba(178,190,196,.55),rgba(178,190,196,.3))}
+.st{color:var(--ink)}
+.st .dot{background:var(--u,#0b4644);border-color:light-dark(#fff,#0c2a28);color:var(--uink,#fff);box-shadow:0 2px 6px rgba(11,70,68,.18)}
+.st.done .dot{background:var(--u,var(--g));border-color:var(--g);color:var(--uink,#fff)}
+.st.cur .dot{background:light-dark(#fff,#0c2a28);border-color:var(--u,var(--g));color:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--u,#05a854) 35%,transparent)}
+.st:focus-visible{outline-color:#004c97}
+.rule{--c:#004c97;background:color-mix(in srgb,var(--c) 7%,var(--card));border-color:color-mix(in srgb,var(--c) 30%,var(--line))}
+.rule h3{color:var(--ci,var(--c))}
+.rules .rule:nth-child(1){--c:#009cde;--ci:#00739f}
+.rules .rule:nth-child(2){--c:#5f259f}
+.rules .rule:nth-child(3){--c:#eaaa00;--ci:#7a5a00}
+.rules .rule:nth-child(4){--c:#004c97}
+.rules .rule:nth-child(5){--c:#861f41}
+.rule .dl{background:#eaaa00;color:#0b4644}
+.callout{background:color-mix(in srgb,#eaaa00 13%,var(--card));border-color:color-mix(in srgb,#eaaa00 55%,transparent)}
+.end{background:#004c97}
+.btn.main{background:var(--u,#004c97);border-color:var(--u,#004c97);color:var(--uink,#fff)}
+.btn.vid{background:var(--card);border:2px solid var(--u,var(--g));color:var(--ink)}
+.btn.vid svg{color:var(--u,var(--g))}
+.filters button[aria-pressed=true]{background:#004c97;border-color:#004c97}
+#lb .seg button[aria-pressed=true]{background:#004c97}
+
 .card.lock .ico{filter:saturate(.7)}
 </style>
 </head>
@@ -344,7 +374,7 @@ const IC=[
  '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/>',
  '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7.6 5-2.6 5 2.6-1.6-7.6"/>'];
 const PLAY=I('<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>'),QZ=I('<path d="M9 11.5 11 13.5 15.5 9"/><rect x="4" y="3.5" width="16" height="17" rx="2.5"/>'),DOC=I('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),TSK=I('<path d="M9 4h6v3H9z"/><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="m9 13.5 2 2 4-4"/>'),CHK=I('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),CHV=I('<path d="m6 9 6 6 6-6"/>');
-const UC=['#0b4644','#05a854','#009cde','#5f259f','#861f41','#eaaa00','#004c97','#00a05a','#ee2737','#29504d','#0b4644'];
+const UC=['#004c97','#05a854','#009cde','#5f259f','#861f41','#eaaa00','#004c97','#00a05a','#ee2737','#29504d','#5f259f'];
 const CD=['main','card1-roles','card2-where','card3-classify','card4-quality','card5-define','card6-master','card7-beforesend','card8-checks'];
 const IMG={"main": "16zpxEwtTadE-pWS38PtLmE9W9b2cmkOR", "main-en": "1ck0SzIrvHsAwLNtuF_kFMTlmux2k4M74", "card1-roles": "1ZGnKgkUf2Z_t1GL12OJTtz13UgNYlzar", "card1-roles-en": "1hOhSX__da07JAuNDZzUAsrflX5U9AzuA", "card2-where": "1br-XFMSe6asG7XQszPXb7exoCIEvidIg", "card2-where-en": "1gOuaUiVHJgl2kZuz_dUw6YZhv18t3pMT", "card3-classify": "1KwAWWzuCt13P9t8R_cWUYAUzqXpWtzLK", "card3-classify-en": "1MQfHZWQEiM54oe_YaK7VXnJ46pgNDWn9", "card4-quality": "13ubTU1xoq8Pfq_vl7TVJLibZwWy9P_LF", "card4-quality-en": "1UOCCCQMEKsOwHC_gIWLiNrNHogP9ycuS", "card5-define": "117Pcj7QO7-DEQb19ImKMIuOICJRBE0Kt", "card5-define-en": "1wjlsWdx20Y4XjXMCA09yjyjqWAUP4MUo", "card6-master": "1YKzJnXgV81gAF0JCMIh-66sMQyu50qvf", "card6-master-en": "1gkCBpjrF_ZhNVqOQETfVwpuHFTlCMTYf", "card7-beforesend": "1eK-ruWzRFPBNUWx5W-7NF-6VHs1I-xVR", "card7-beforesend-en": "1jhklDCoh8eT5sckJeA29gHZKW0aSEeIp", "card8-checks": "1vEpUx7r-Jibf9lqiI_3xPjzJu9cv2f1N", "card8-checks-en": "19H0rJvk5Fp5_uEVp3Km525PXG0JHuJOy"};
 const CK=(i,en)=>CD[i-1]+(en?'-en':'');
@@ -381,7 +411,7 @@ function draw(){
    </div></article>${i===2?`<div class="bdeend" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><div>${bi('<b>نهاية مسار ممثل بيانات الأعمال (BDE).</b> إذا كنت BDE فرحلتك تنتهي هنا بعد اجتياز اختبار الوحدة 1، ويكمل مختص بيانات الأعمال (BDS) بقية الوحدات.','<b>End of the BDE track.</b> If you are a BDE, your journey ends here once you pass the Unit 1 quiz; the BDS continues with the remaining units.')}</div></div>`:''}`}).join('');
  const L=document.getElementById('line');
  L.querySelectorAll('.st').forEach(e=>e.remove());
- L.insertAdjacentHTML('beforeend',S.map((s,i)=>`<a class="st ${st[i]?'done':i===c?'cur':''}" href="#s${i}" data-go="${i}"><span class="dot">${st[i]?'✓':i}</span><span>${s.a.replace(/^الوحدة \d+: /,'')}</span></a>`).join('')+`<a class="st ${c>=S.length?'cur':''}" href="#end"><span class="dot">✓</span><span>الاعتماد</span></a>`);
+ L.insertAdjacentHTML('beforeend',S.map((s,i)=>`<a class="st ${st[i]?'done':i===c?'cur':''}" href="#s${i}" data-go="${i}" style="--u:${UC[i]};--uink:${i===5?'#0b4644':'#fff'}"><span class="dot">${st[i]?'✓':i}</span><span>${s.a.replace(/^الوحدة \d+: /,'')}</span></a>`).join('')+`<a class="st ${c>=S.length?'cur':''}" href="#end"><span class="dot">✓</span><span>الاعتماد</span></a>`);
  const n=S.filter((s,i)=>st[i]).length;
  document.getElementById('pct').textContent=Math.round(n/S.length*100)+'%';
  document.getElementById('fill').style.width=`calc((100% - 84px) * ${n/S.length})`;
