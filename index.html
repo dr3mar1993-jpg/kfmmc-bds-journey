@@ -142,6 +142,23 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .pts li::before{background:var(--u,var(--dg));color:var(--uink,#fff)}
 .obj{background:color-mix(in srgb,var(--u,var(--g)) 11%,var(--card))}
 .task svg{color:var(--u,var(--g))}
+/* per-station colour + watermark */
+.card{position:relative;isolation:isolate;background:color-mix(in srgb,var(--u,var(--g)) 5%,var(--card));border-color:color-mix(in srgb,var(--u,var(--g)) 28%,var(--line))}
+.card::after{content:"";position:absolute;z-index:2;left:-40px;bottom:-40px;width:200px;height:200px;background:url(https://lh3.googleusercontent.com/d/19Rdu0PhMsVWWpcjMVeC7XR9TkTKNQebq) no-repeat center/contain;opacity:.07;pointer-events:none;transform:rotate(-8deg)}
+.card .hd{background:color-mix(in srgb,var(--u,var(--g)) 13%,var(--card))}
+.card.cur{border:2px solid var(--u,var(--g))}
+.card.cur .hd{background:color-mix(in srgb,var(--u,var(--g)) 20%,var(--card))}
+.card.done .hd{background:color-mix(in srgb,var(--u,var(--g)) 9%,var(--card))}
+.card .num{background:var(--u,var(--dg));color:var(--uink,#fff)}
+.card.cur .num{background:var(--card);color:var(--u,var(--dg));box-shadow:0 0 0 3px var(--u,var(--g)) inset}
+.card:hover{border-color:var(--u,var(--gr))}
+.card .bd{background:transparent}
+.pill.bde{background:#004c97;border-color:#004c97;color:#fff;font-weight:600}
+.bdeend{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;border:2px dashed #004c97;background:color-mix(in srgb,#004c97 8%,var(--card));color:var(--ink)}
+.bdeend svg{flex:0 0 auto;width:30px;height:30px;color:#004c97}
+.bdeend b{color:#004c97}
+.rule .dl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:12px;background:var(--dg);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+
 .card.lock .ico{filter:saturate(.7)}
 </style>
 </head>
@@ -172,7 +189,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
   <div class="rules">
    <div class="rule"><h3><span class="ar">الاختبارات</span> <span class="en sub">Quizzes</span></h3><p class="ar">اجتياز اختبار كل وحدة بخمس إجابات صحيحة من ست على الأقل.</p><p class="en sub">Pass each unit quiz with at least 5 of 6 correct.</p></div>
    <div class="rule"><h3><span class="ar">الاختبار النهائي</span> <span class="en sub">Final exam</span></h3><p class="ar">20 من 25 على الأقل (80٪)، وهي درجة النجاح المعتمدة لتدريب حماية البيانات.</p><p class="en sub">At least 20 of 25 (80%), the pass mark set for data protection training.</p></div>
-   <div class="rule"><h3><span class="ar">ملف المهام التطبيقية للقسم</span> <span class="en sub">Department practical tasks workbook</span></h3><p class="ar">ملف Excel قصير من ثلاث أوراق يستغرق نحو 30 إلى 45 دقيقة، وأغلب خاناته قوائم اختيار: أصول القسم وتصنيفها (الوحدتان 2 و3)، وملاحظة جودة (الوحدة 4)، وتعريف مؤشرين (الوحدة 5). يُسلَّم مرة واحدة مع الاختبار النهائي، وما تكتبه فيه يصبح النسخة الأولى من سجل بيانات قسمك لدى المكتب. <a href="https://drive.google.com/uc?export=download&id=1yVjmfhUY-CrKABX1Bk5N9c--Cew_dKjn" target="_blank" rel="noopener">تنزيل الملف</a></p><p class="en sub">A short three-sheet Excel workbook (about 30–45 minutes, mostly drop-down lists): department assets and classification (Units 2–3), one quality issue (Unit 4) and two indicator definitions (Unit 5). Submit it once, with the final exam; it becomes the first version of your department's data record with the DMO. <a href="https://drive.google.com/uc?export=download&id=1yVjmfhUY-CrKABX1Bk5N9c--Cew_dKjn" target="_blank" rel="noopener">Download the workbook</a></p></div>
+   <div class="rule"><h3><span class="ar">ملف المهام التطبيقية للقسم</span> <span class="en sub">Department practical tasks workbook</span></h3><p class="ar">ثلاث مهام قصيرة على بيانات قسمك، ويُسلَّم مع الاختبار النهائي.</p><p class="en sub">Three short tasks on your department's data, submitted with the final exam.</p><a class="dl" href="https://drive.google.com/uc?export=download&id=1yVjmfhUY-CrKABX1Bk5N9c--Cew_dKjn" target="_blank" rel="noopener">تنزيل الملف | Download</a></div>
    <div class="rule"><h3><span class="ar">مسار ممثلي بيانات الأعمال (BDE)</span> <span class="en sub">BDE track</span></h3><p class="ar">يُتم ممثل بيانات الأعمال (BDE) محطة المدخل والوحدة 1 (الأدوار والمسؤوليات) ويجتاز اختبارها، أما الرحلة كاملة فهي لمختصي بيانات الأعمال (BDS).</p><p class="en sub">A Business Data Executive (BDE) completes the foundations station and Unit 1 (roles and responsibilities) and passes its quiz; the full journey is for Business Data Specialists (BDS).</p></div>
    <div class="rule"><h3><span class="ar">الاعتماد</span> <span class="en sub">Certification</span></h3><p class="ar">يعتمد المكتب المختص بعد التحقق من النتائج، ويُجدَّد التدريب سنويًا.</p><p class="en sub">The DMO certifies the specialist after checking results; training is refreshed yearly.</p></div>
   </div>
@@ -350,7 +367,7 @@ function draw(){
    <button class="hd" type="button" data-t="${i}" aria-expanded="${open?'true':'false'}" aria-controls="b${i}">
     <span class="num">${st[i]?CHK.replace('<svg','<svg width="24" height="24"'):i}</span>
     <span class="ico">${I(IC[i]||IC[0])}</span>
-    <span class="ttl"><span class="h">${bi(s.a,s.e,'span')}</span><span class="tags"><span class="pill">${s.t}</span>${pill}</span></span>
+    <span class="ttl"><span class="h">${bi(s.a,s.e,'span')}</span><span class="tags"><span class="pill">${s.t}</span>${(i===1||i===2)?'<span class="pill bde">BDE + BDS</span>':''}${pill}</span></span>
     <span class="chev">${CHV.replace('<svg','<svg width="18" height="18"')}</span>
    </button>
    <div class="bd" id="b${i}">
@@ -361,7 +378,7 @@ function draw(){
     <div class="src">${s.s.map(x=>`<span>${x}</span>`).join('')}</div>
     <div class="acts">${vid}${quiz}${links}
      <label class="tg"><input type="checkbox" id="c${i}" data-i="${i}" ${st[i]?'checked':''} ${i>c?'disabled':''}><span class="sw"></span><span>أتممت المحطة | Station complete</span></label></div>
-   </div></article>`}).join('');
+   </div></article>${i===2?`<div class="bdeend" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><div>${bi('<b>نهاية مسار ممثل بيانات الأعمال (BDE).</b> إذا كنت BDE فرحلتك تنتهي هنا بعد اجتياز اختبار الوحدة 1، ويكمل مختص بيانات الأعمال (BDS) بقية الوحدات.','<b>End of the BDE track.</b> If you are a BDE, your journey ends here once you pass the Unit 1 quiz; the BDS continues with the remaining units.')}</div></div>`:''}`}).join('');
  const L=document.getElementById('line');
  L.querySelectorAll('.st').forEach(e=>e.remove());
  L.insertAdjacentHTML('beforeend',S.map((s,i)=>`<a class="st ${st[i]?'done':i===c?'cur':''}" href="#s${i}" data-go="${i}"><span class="dot">${st[i]?'✓':i}</span><span>${s.a.replace(/^الوحدة \d+: /,'')}</span></a>`).join('')+`<a class="st ${c>=S.length?'cur':''}" href="#end"><span class="dot">✓</span><span>الاعتماد</span></a>`);
